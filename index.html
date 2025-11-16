@@ -1,20 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web Page</title>
+    <title>Task Manager</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="container">
-    <h1>My task maager</h1>
-<form id="taskForm">
-<label for="taskInput">Enter a new task:</label>
-<input type="text" id="taskInput" name="taskInput" required >
-<button type="submit">Add Task</button>
-</form>
-</div>
-</body>    
+        <main>
+                <div class="top-bar">
+                    <h1>Task Manager</h1>
+                    <button id="dark-mode-toggle" aria-label="Toggle dark mode" type="button">🌙 Dark Mode</button>
+                </div>
+                <form id="task-form" aria-label="Add a new task">
+                        <label for="task-input" class="visually-hidden">Task</label>
+                        <input type="text" id="task-input" name="task" placeholder="Add a new task..." autocomplete="off" required aria-required="true">
+                        <button type="submit">Add</button>
+                </form>
+                <nav aria-label="Task filters" class="filter-nav">
+                    <div role="group" aria-label="Filter tasks" class="filter-group">
+                        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                        <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+                    </div>
+                </nav>
+                                <ul id="task-list" role="list" aria-label="Task list"></ul>
+                                <figure class="car-image">
+                                    <img src="https://cdn.pixabay.com/photo/2016/11/29/09/32/auto-1868726_1280.jpg" alt="Red Mercedes sports car" />
+                                    <figcaption>Red Mercedes sports car</figcaption>
+                                </figure>
+    </main>
+    <script src="script.js"></script>
+</body>
 </html>
 
